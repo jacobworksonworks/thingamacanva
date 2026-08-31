@@ -1,0 +1,2322 @@
+/* =========================================================
+   THINGAMACANVAS XP — "THE THINGY CONTROL PANEL"
+   Popup UI
+   Keeps CanvasRefined selectors/IDs intact.
+   ========================================================= */
+
+:root {
+    /* XP */
+    --xp-blue: #245edb;
+    --xp-blue-dark: #123d9a;
+    --xp-blue-deep: #082b72;
+    --xp-blue-light: #5ca8ff;
+    --xp-highlight: #9bc9ff;
+
+    --xp-grey: #ece9d8;
+    --xp-grey-dark: #d4d0c8;
+    --xp-grey-mid: #aaa69d;
+    --xp-shadow: #808080;
+    --xp-white: #ffffff;
+
+    --text: #111;
+    --muted: #555;
+
+    /* Thingy */
+    --thingy-pink: #ff47ad;
+    --thingy-orange: #ff5200;
+    --thingy-yellow: #ffd43b;
+    --thingy-cyan: #4ddcff;
+    --thingy-green: #43a047;
+
+    --window-border: #003c74;
+    --control-border: #7f7f7f;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 465px;
+    min-width: 465px;
+    max-width: 465px;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, "Trebuchet MS", sans-serif;
+    font-size: 13px;
+    color: var(--text);
+
+    /* XP desktop-ish background */
+    background:
+        radial-gradient(circle at 15% 0%, #5d91ce 0, transparent 35%),
+        linear-gradient(135deg, #3a6ea5, #24558a);
+
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   XP WINDOW / MAIN
+   ========================================================= */
+
+.main {
+    position: relative;
+    padding: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.14),
+            transparent 35%
+        );
+}
+
+/* =========================================================
+   HEADER — WINDOWS XP TITLE BAR
+   ========================================================= */
+
+.header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 36px;
+
+    margin: -6px -6px 8px;
+    padding: 4px 7px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #6bb4ff 0%,
+            #3d8ee8 12%,
+            #245edb 48%,
+            #1745a5 100%
+        );
+
+    border: 1px solid #06367f;
+    border-radius: 4px 4px 0 0;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.65),
+        inset -1px -1px 0 rgba(0,0,0,.35);
+}
+
+/* Tiny fake XP window controls */
+.header::after {
+    content: "—  □  ×";
+
+    margin-left: auto;
+
+    padding: 1px 4px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    color: white;
+
+    background: linear-gradient(
+        #72b9ff,
+        #2760bb
+    );
+
+    border: 1px solid #17418e;
+    border-radius: 2px;
+
+    text-shadow: 1px 1px #17418e;
+}
+
+.header h1 {
+    font-size: 18px;
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+        1px 1px #16418e,
+        2px 2px rgba(0,0,0,.12);
+}
+
+#bclogo {
+    width: 28px;
+    height: 28px;
+
+    filter:
+        drop-shadow(1px 1px 0 rgba(0,0,0,.35));
+}
+
+/* =========================================================
+   THINGY BRANDING
+   ========================================================= */
+
+.thingamacanvas-title,
+.canvasrefined {
+    font-weight: bold;
+
+    color: var(--thingy-pink);
+
+    background: linear-gradient(
+        90deg,
+        var(--thingy-pink),
+        var(--thingy-orange),
+        var(--thingy-yellow)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+}
+
+
+.thingamacanvas-title {
+    color: var(--thingy-pink);
+}
+.thingamacanvas-title::after {
+    content: " ✦";
+    font-size: .7em;
+}
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+h2 {
+    margin-top: 13px;
+    margin-bottom: 7px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    color: #003399;
+}
+
+/* =========================================================
+   XP PANELS
+   ========================================================= */
+
+.option-container,
+.options-container {
+    position: relative;
+
+    margin-top: 7px;
+    padding: 10px;
+
+    background: var(--xp-grey);
+
+    border: 1px solid var(--window-border);
+    border-radius: 3px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #808080,
+        2px 2px 0 rgba(0,0,0,.15);
+}
+
+/* Give important panels a little Thingy accent */
+.option-container:nth-child(odd)::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--thingy-pink),
+            var(--thingy-orange),
+            var(--thingy-yellow)
+        );
+
+    opacity: .75;
+}
+
+/* =========================================================
+   TABS — XP FILE TABS
+   ========================================================= */
+
+.tabs {
+    display: flex;
+    gap: 2px;
+
+    margin-bottom: 7px;
+
+    align-items: flex-end;
+}
+
+.tab-button {
+    flex: 1;
+
+    min-height: 28px;
+    padding: 5px 8px;
+
+    color: #111;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #f5f3ed 45%,
+            #d4d0c8
+        );
+
+    border: 1px solid #808080;
+    border-bottom-color: #666;
+    border-radius: 3px 3px 0 0;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px 0 0 #aaa;
+
+    cursor: pointer;
+}
+
+.tab-button:hover {
+    color: #003399;
+
+    background:
+        linear-gradient(
+            #fff,
+            #edf5ff
+        );
+}
+
+.tab-button:active {
+    padding-top: 6px;
+    padding-bottom: 4px;
+
+    box-shadow:
+        inset 1px 1px 2px #777;
+}
+
+.tab-button.active {
+    position: relative;
+    z-index: 2;
+
+    font-weight: bold;
+
+    background: var(--xp-grey);
+
+    border-bottom-color: var(--xp-grey);
+}
+
+.tab {
+    display: none;
+    padding: 3px;
+}
+
+.tab.active {
+    display: block;
+}
+
+/* =========================================================
+   OPTIONS / LABELS
+   ========================================================= */
+
+.option {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    min-height: 28px;
+}
+
+.option span {
+    margin-left: 0;
+}
+
+.option-name {
+    font-weight: bold;
+}
+
+.sub-text {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.color-type-header,
+.header-small {
+    margin: 7px 0 4px;
+
+    color: #003399;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* =========================================================
+   ✨ THINGY XP SWITCHES
+   ========================================================= */
+
+/*
+   The checkbox remains a real checkbox for the existing JS.
+   Visually it becomes a tiny XP-style slider.
+*/
+
+input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 18px;
+
+    margin: 0;
+
+    background:
+        linear-gradient(
+            #777,
+            #bcbcbc
+        );
+
+    border: 1px solid #555;
+    border-radius: 9px;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.45),
+        inset -1px -1px 0 rgba(255,255,255,.4);
+
+    cursor: pointer;
+
+    transition:
+        background .12s ease,
+        border-color .12s ease;
+}
+
+/* The little XP switch knob */
+input[type="checkbox"]::before {
+    content: "";
+
+    position: absolute;
+
+    top: 2px;
+    left: 2px;
+
+    width: 12px;
+    height: 12px;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d8d8d8
+        );
+
+    border: 1px solid #777;
+    border-radius: 50%;
+
+    box-shadow:
+        1px 1px 1px rgba(0,0,0,.3);
+
+    transition: transform .12s ease;
+}
+
+/* Thingy mode: ON */
+input[type="checkbox"]:checked {
+    background:
+        linear-gradient(
+            #79e68a,
+            #249b43
+        );
+
+    border-color: #176d2c;
+}
+
+input[type="checkbox"]:checked::before {
+    transform: translateX(16px);
+
+    background:
+        linear-gradient(
+            #fff,
+            #e7ffe9
+        );
+
+    border-color: #398f4d;
+}
+
+/* Focus */
+input[type="checkbox"]:focus-visible {
+    outline: 1px dotted #000080;
+    outline-offset: 2px;
+}
+
+/* Disabled */
+.switch_disabled {
+    opacity: .45;
+}
+
+/* =========================================================
+   BUTTONS — MAXIMUM XP
+   ========================================================= */
+
+button,
+.colors-button,
+.customization-button,
+.big-button {
+    color: #111;
+
+    font-family: Tahoma, "Trebuchet MS", sans-serif;
+    font-size: 12px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #f7f6f1 45%,
+            #dedbd1 100%
+        );
+
+    border: 1px solid #777;
+    border-radius: 3px;
+
+    padding: 5px 12px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa,
+        1px 1px 0 rgba(0,0,0,.15);
+
+    cursor: pointer;
+
+    transition: filter .05s ease;
+}
+
+button:hover,
+.colors-button:hover,
+.customization-button:hover,
+.big-button:hover {
+    color: #003399;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #e8f3ff
+        );
+
+    border-color: #316ac5;
+}
+
+button:active,
+.colors-button:active,
+.customization-button:active,
+.big-button:active {
+    transform: translate(1px, 1px);
+
+    box-shadow:
+        inset 1px 1px 2px #777;
+}
+
+/* =========================================================
+   MAIN APPLY BUTTON — THINGY JUICE
+   ========================================================= */
+
+#updateCSS {
+    position: relative;
+
+    color: white;
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            #67b5ff,
+            #316ac5 48%,
+            #174a9c
+        );
+
+    border-color: #003c88;
+
+    text-shadow: 1px 1px #17418e;
+}
+
+#updateCSS::before {
+    content: "✦ ";
+
+    color: #ffd83d;
+}
+
+#updateCSS:hover {
+    color: white;
+
+    background:
+        linear-gradient(
+            #8bcaff,
+            #3c7de0 48%,
+            #2458b5
+        );
+}
+
+/* =========================================================
+   SLIDERS
+   ========================================================= */
+
+input[type="range"] {
+    width: 100%;
+    height: 18px;
+
+    margin: 5px 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+
+    background:
+        linear-gradient(
+            #bcbcbc,
+            #e1e1e1
+        );
+
+    border: 1px solid #888;
+    border-radius: 4px;
+
+    box-shadow:
+        inset 1px 1px 1px rgba(0,0,0,.2);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 14px;
+    height: 20px;
+
+    margin-top: -8px;
+
+    background:
+        linear-gradient(
+            to right,
+            #fff,
+            #ece9d8 45%,
+            #c9c5ba
+        );
+
+    border: 1px solid #555;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        1px 1px 1px rgba(0,0,0,.3);
+
+    cursor: pointer;
+}
+
+/* CanvasRefined sliders */
+#numAssignmentsSlider,
+#numTodoItemsSlider,
+#sidebarScaleSlider,
+#customBackgroundScale,
+#bgOpacitySlider,
+#sidebarOpacitySlider,
+#bgBlurSlider,
+#sidebarBlurSlider,
+#cardOpacitySlider,
+#cardBlurSlider {
+    display: block;
+}
+
+/* =========================================================
+   TEXT INPUTS
+   ========================================================= */
+
+input[type="text"],
+input[type="url"],
+.card-input,
+#customDomain {
+    width: 100%;
+
+    padding: 5px 6px;
+
+    color: #111;
+
+    background: #fff;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.2);
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+.card-input:focus,
+#customDomain:focus {
+    outline: 1px solid #316ac5;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.2),
+        0 0 0 1px #8bbcff;
+}
+
+/* =========================================================
+   SELECTS
+   ========================================================= */
+
+select {
+    padding: 4px 6px;
+
+    color: #111;
+    background: white;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff;
+}
+
+/* =========================================================
+   COLOR PICKERS
+   ========================================================= */
+
+.color-changer {
+    width: 100%;
+    height: 32px;
+
+    padding: 2px;
+
+    background: white;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff;
+}
+
+.color-changer input[type="color"] {
+    width: 100%;
+    height: 26px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   TWO COLUMN OPTIONS
+   ========================================================= */
+
+.options {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+}
+
+.options-left,
+.options-right {
+    width: 50%;
+}
+
+/* =========================================================
+   PRESETS
+   ========================================================= */
+
+.options-presets {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 5px;
+}
+
+.options-presets button {
+    min-height: 30px;
+}
+
+/* =========================================================
+   CUSTOMIZATION
+   ========================================================= */
+
+.customization {
+    margin-top: 8px;
+}
+
+.customization-header {
+    position: relative;
+
+    margin-top: 10px;
+
+    padding: 4px 7px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            #3d8ee8,
+            #245edb
+        );
+
+    border: 1px solid #174a9c;
+    border-radius: 2px;
+
+    text-shadow: 1px 1px #17418e;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.35);
+}
+
+.sub-options {
+    margin: 6px 0 0 15px;
+}
+
+.sub-option {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 3px;
+}
+
+/* =========================================================
+   CUSTOM CARDS
+   ========================================================= */
+
+.custom-card {
+    width: 100%;
+
+    margin: 5px 0;
+    padding: 7px;
+
+    background: #fff;
+
+    border: 1px solid #aaa;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff;
+}
+
+.custom-card-title {
+    height: auto;
+
+    margin-bottom: 4px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    color: #003399;
+}
+
+.custom-card-name,
+.custom-card-hide {
+    margin-top: 5px;
+}
+
+.custom-card-hide {
+    display: flex;
+    align-items: center;
+}
+
+/* =========================================================
+   TIME INPUTS
+   ========================================================= */
+
+.timeset {
+    display: block;
+
+    margin-top: 5px;
+}
+
+.timeset span {
+    margin-left: 5px;
+}
+
+#auto_dark_start,
+#auto_dark_end {
+    padding: 3px 5px;
+
+    color: #111;
+    background: white;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+}
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a {
+    color: #003399;
+}
+
+a:hover {
+    color: #ff0000;
+}
+
+a.option-container {
+    display: block;
+
+    color: #003399;
+    text-decoration: underline;
+}
+
+a.option-container:hover {
+    background: #e8f3ff;
+}
+
+/* =========================================================
+   SOCIAL BUTTONS
+   ========================================================= */
+
+.social-buttons {
+    display: flex;
+
+    gap: 5px;
+
+    margin-top: 7px;
+}
+
+.discord-button,
+.github-button {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px;
+
+    color: white;
+
+    font-weight: bold;
+    text-decoration: none;
+
+    border: 1px solid #555;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.25);
+}
+
+.discord-button {
+    background:
+        linear-gradient(
+            #7289da,
+            #5865f2
+        );
+}
+
+.github-button {
+    background:
+        linear-gradient(
+            #555,
+            #252525
+        );
+}
+
+.discord-button:hover,
+.github-button:hover {
+    filter: brightness(1.12);
+}
+
+/* =========================================================
+   BACK / ADVANCED BUTTONS
+   ========================================================= */
+
+.back-btn {
+    width: 100px;
+}
+
+#advanced-settings,
+#gpa-bounds-btn,
+#custom-font-btn,
+#customize-dark-btn,
+#card-colors-btn {
+    width: 100%;
+}
+
+/* =========================================================
+   XP SECTION TITLE
+   ========================================================= */
+
+.section-title {
+    color: white;
+
+    padding: 3px 6px;
+
+    font-weight: bold;
+
+    background:
+        linear-gradient(
+            #3b8eea,
+            #245edb
+        );
+
+    border: 1px solid #174a9c;
+    border-radius: 2px;
+
+    text-shadow:
+        1px 1px #17418e;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.4);
+}
+
+/* =========================================================
+   LITTLE THINGY DETAILS
+   ========================================================= */
+
+#refresh-note,
+.thingy-note {
+    color: #444;
+    font-size: 11px;
+}
+
+.thingy-note::before {
+    content: "✨ ";
+}
+
+#finger2 {
+    position: absolute;
+    font-size: 16px;
+
+    filter:
+        drop-shadow(1px 1px 0 white);
+}
+
+/* =========================================================
+   SPECIAL THINGY STATUS STRIP
+   ========================================================= */
+
+.color-line {
+    width: 100%;
+    height: 3px;
+
+    margin: 5px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--thingy-pink),
+            var(--thingy-orange),
+            var(--thingy-yellow),
+            var(--thingy-cyan)
+        );
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 1px 0 rgba(0,0,0,.25);
+}
+
+/* =========================================================
+   BIG BUTTONS
+   ========================================================= */
+
+.big-button {
+    min-height: 42px;
+
+    font-weight: bold;
+}
+
+/* =========================================================
+   FILE INPUTS
+   ========================================================= */
+
+.card-file-input {
+    width: 100%;
+
+    margin-top: 8px;
+    padding: 5px;
+
+    color: #111;
+    background: #fff;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+}
+
+.card-file-input::file-selector-button {
+    margin-right: 8px;
+    padding: 4px 8px;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d8d4c8
+        );
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PALETTE / THEME CARDS
+   ========================================================= */
+
+.theme-button {
+    position: relative;
+
+    padding: 10px 10px 25px;
+
+    text-align: left;
+
+    color: white;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid #777;
+    border-radius: 3px;
+
+    overflow: hidden;
+
+    text-shadow:
+        1px 1px #000,
+        0 0 4px #000;
+
+    transition:
+        transform .08s ease,
+        filter .08s ease;
+}
+
+.theme-button:hover {
+    transform: translateY(-1px);
+
+    filter: brightness(1.12);
+
+    border-color: #245edb;
+}
+
+.theme-button:active {
+    transform: translateY(1px);
+}
+
+.theme-button-creator {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.theme-button-title {
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   BACKGROUND PRESETS
+   ========================================================= */
+
+.background-preset-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 6px;
+
+    margin-top: 10px;
+}
+
+.background-preset-card {
+    min-height: 96px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    border-radius: 4px;
+
+    border: 1px solid #777;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.5),
+        1px 1px 0 rgba(0,0,0,.2);
+}
+
+.background-preset-card.selected {
+    outline: 2px solid var(--thingy-cyan);
+    outline-offset: 2px;
+}
+
+.background-preset-scale {
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: .9;
+}
+
+/* =========================================================
+   OPACITY RESET
+   ========================================================= */
+
+.opacity-reset-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    padding: 0;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d4d0c8
+        );
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   MORE OPTIONS
+   ========================================================= */
+
+.more-options-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 5px;
+
+    margin-top: 10px;
+}
+
+.more-options-container .big-button {
+    min-height: 65px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 5px;
+
+    text-align: center;
+}
+
+.more-options-container .big-button span {
+    line-height: 1.15;
+}
+
+/* =========================================================
+   GPA / SMALL CONTROLS
+   ========================================================= */
+
+.gpa-bounds-input {
+    width: 55px;
+
+    padding: 4px;
+
+    color: #111;
+    background: white;
+
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+
+    text-align: right;
+}
+
+.gpa-bounds span {
+    display: inline-block;
+
+    width: 25px;
+
+    font-size: 16px;
+}
+
+.gpa-bounds-explanation {
+    width: 200px;
+    height: 100%;
+
+    flex: 1;
+}
+
+/* =========================================================
+   CUSTOM FONT AREA
+   ========================================================= */
+
+.tab-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.custom-font-flex {
+    display: flex;
+    align-items: center;
+
+    font-size: 11px;
+}
+
+#custom-font-family,
+#custom-font-link {
+    width: 150px;
+}
+
+.custom-links-container,
+.custom-card-left {
+    flex: 1;
+}
+
+.custom-card-inputs {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+#quick-fonts {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-top: 10px;
+}
+
+#quick-fonts .customization-button {
+    padding: 8px 12px;
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.header-search {
+    position: relative;
+
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    width: 155px;
+    max-width: 40%;
+
+    padding: 5px 7px;
+
+    background: rgba(0,0,0,.15);
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.2);
+}
+
+.header-search:focus-within {
+    background: rgba(255,255,255,.18);
+
+    outline: 1px dotted white;
+}
+
+#feature-search {
+    flex: 1;
+
+    min-width: 0;
+
+    color: white;
+
+    background: none;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+#feature-search::placeholder {
+    color: rgba(255,255,255,.75);
+}
+
+.search-results {
+    position: absolute;
+
+    top: calc(100% + 3px);
+    right: 0;
+
+    min-width: 240px;
+    max-width: 320px;
+    max-height: 320px;
+
+    overflow-y: auto;
+
+    padding: 3px;
+
+    background: var(--xp-grey);
+
+    border: 1px solid #003c74;
+
+    box-shadow:
+        2px 2px 4px rgba(0,0,0,.4);
+
+    z-index: 1000;
+
+    display: none;
+}
+
+.search-results.open {
+    display: block;
+}
+
+.search-result {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1px;
+
+    padding: 6px 8px;
+
+    cursor: pointer;
+}
+
+.search-result:hover,
+.search-result.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            #3d8ee8,
+            #245edb
+        );
+}
+
+.search-result-title {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.search-result-category {
+    font-size: 10px;
+    color: #666;
+}
+
+.search-result:hover .search-result-category,
+.search-result.active .search-result-category {
+    color: #d8eaff;
+}
+
+/* =========================================================
+   INFO BUBBLE
+   ========================================================= */
+
+.cr-info-bubble {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+
+    margin-left: 5px;
+
+    color: white;
+
+    background: #316ac5;
+
+    border: 1px solid #174a9c;
+    border-radius: 50%;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: help;
+}
+
+.cr-info-bubble-text {
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    position: absolute;
+
+    bottom: calc(100% + 6px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 220px;
+
+    padding: 7px 9px;
+
+    color: #111;
+
+    background: #ffffe1;
+
+    border: 1px solid #808080;
+
+    border-radius: 0;
+
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 1.35;
+
+    box-shadow:
+        2px 2px 3px rgba(0,0,0,.35);
+
+    z-index: 1000;
+
+    transition:
+        opacity .1s ease,
+        visibility .1s ease;
+}
+
+.cr-info-bubble:hover .cr-info-bubble-text,
+.cr-info-bubble:focus .cr-info-bubble-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* =========================================================
+   DARK MODE FIX / URL CONTROLS
+   ========================================================= */
+
+#dark-mode-fix-urls {
+    display: flex;
+
+    gap: 5px;
+
+    flex-wrap: wrap;
+}
+
+.fixed-url {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 5px 8px;
+
+    background: #fff;
+
+    border: 1px solid #aaa;
+    border-radius: 2px;
+}
+
+.fixed-url button {
+    padding: 2px 6px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            #666,
+            #333
+        );
+
+    border: 1px solid #222;
+}
+
+/* =========================================================
+   THEME PAGINATION
+   ========================================================= */
+
+#premade-themes,
+#premade-darkmodes {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 4px;
+}
+
+#premade-themes {
+    min-height: 375px;
+
+    grid-template-rows:
+        repeat(6, 1fr);
+}
+
+#premade-themes-right,
+#premade-themes-left {
+    height: 100%;
+
+    padding: 5px 12px;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d4d0c8
+        );
+
+    border: 1px solid #777;
+    border-radius: 2px;
+}
+
+#premade-themes-pagenum {
+    margin-right: 6px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#themes-empty {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    grid-row: span 6;
+    grid-column: span 4;
+
+    color: #555;
+}
+
+/* =========================================================
+   SAVED THEMES
+   ========================================================= */
+
+#saved-themes {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 4px;
+}
+
+.saved-theme {
+    position: relative;
+
+    padding: 8px 8px 18px;
+
+    color: white;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid #777;
+    border-radius: 3px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    text-shadow: 1px 1px #000;
+}
+
+.saved-theme:hover {
+    border-color: #245edb;
+
+    filter: brightness(1.1);
+}
+
+.theme-button-remove {
+    position: absolute;
+
+    top: 3px;
+    right: 3px;
+
+    width: 15px;
+    height: 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #111;
+
+    background: #fff;
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   SUBMITTED THEMES
+   ========================================================= */
+
+.submitted-theme {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 10px;
+
+    background: #fff;
+
+    border: 1px solid #aaa;
+    border-radius: 2px;
+}
+
+.submitted-theme-time {
+    color: #666;
+}
+
+.submitted-theme-details {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    font-size: 12px;
+}
+
+.submitted-theme-tag {
+    max-width: min-content;
+
+    padding: 2px 4px;
+
+    color: white;
+
+    background: #316ac5;
+
+    border: 1px solid #174a9c;
+    border-radius: 2px;
+}
+
+/* =========================================================
+   POPUPS / DRAWERS
+   ========================================================= */
+
+#submit-popup,
+#browser-settings-popup {
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1000;
+
+    background: rgba(0,0,80,.45);
+}
+
+#submit-popup.open,
+#browser-settings-popup.open {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+#submit-tab {
+    display: inline-flex;
+
+    gap: 2px;
+
+    background: var(--xp-grey);
+
+    border: 1px solid #777;
+}
+
+.submit-tab-btn {
+    padding: 5px 9px;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d4d0c8
+        );
+
+    border: 1px solid #777;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.submit-tab-btn.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            #3d8ee8,
+            #245edb
+        );
+}
+
+#submit-drawer {
+    margin-top: 8px;
+}
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+#alert {
+    position: fixed;
+
+    left: 6px;
+    bottom: -400px;
+
+    z-index: 100000;
+
+    margin: 0;
+
+    padding: 9px 12px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            #ed5a67,
+            #c92839
+        );
+
+    border: 1px solid #8c1421;
+    border-radius: 3px;
+
+    box-shadow:
+        2px 2px 5px rgba(0,0,0,.35);
+
+    font-size: 12px;
+
+    transition: .3s bottom;
+}
+
+#alert:hover {
+    cursor: pointer;
+}
+
+/* =========================================================
+   COURSE CARDS
+   ========================================================= */
+
+.card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(150px, 1fr));
+
+    gap: 6px;
+
+    margin-bottom: 15px;
+}
+
+.course-card-button {
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d4d0c8
+        );
+
+    border: 1px solid #777;
+    border-radius: 3px;
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa;
+}
+
+.course-card-button:hover {
+    color: #003399;
+
+    background:
+        linear-gradient(
+            #fff,
+            #e8f3ff
+        );
+
+    border-color: #316ac5;
+}
+
+.course-card-button.active {
+    color: white;
+
+    background:
+        linear-gradient(
+            #5ca8ff,
+            #245edb
+        );
+
+    border-color: #174a9c;
+
+    text-shadow: 1px 1px #17418e;
+}
+
+/* =========================================================
+   CARD EDIT MENU
+   ========================================================= */
+
+.card-edit-menu {
+    margin-top: 10px;
+    padding: 10px;
+
+    background: var(--xp-grey);
+
+    border: 1px solid #003c74;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #808080;
+}
+
+.card-edit-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+}
+
+.card-edit-title {
+    color: #003399;
+
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.card-close-btn {
+    padding: 2px 7px;
+
+    font-size: 12px;
+}
+
+.card-edit-section {
+    margin-bottom: 10px;
+}
+
+.card-edit-label {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #003399;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-image-preview {
+    width: 100px;
+    height: 60px;
+
+    margin-top: 7px;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 0 rgba(255,255,255,.5);
+}
+
+/* =========================================================
+   MISC
+   ========================================================= */
+
+textarea {
+    resize: vertical;
+
+    color: #111;
+    background: white;
+
+    border: 1px solid #7f9db9;
+}
+
+#error_log_output,
+#rk_output {
+    min-height: 100px;
+}
+
+#image-tester {
+    display: none;
+}
+
+#new_browser_out,
+#new_browser_in {
+    flex: 1;
+}
+
+#opt-in {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 18px;
+
+    background: rgba(236,233,216,.97);
+
+    border: 1px solid #003c74;
+    border-radius: 3px;
+
+    z-index: 1000000;
+}
+
+#opt-in a {
+    color: #003399;
+
+    text-decoration: underline;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 1px dotted #000080;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   XP SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background:
+        #d4d0c8;
+
+    border-left: 1px solid #808080;
+}
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            to right,
+            #ffffff,
+            #e2e2e2 45%,
+            #c5c1b7
+        );
+
+    border: 1px solid #777;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa;
+}
+
+::-webkit-scrollbar-button {
+    height: 16px;
+
+    background:
+        linear-gradient(
+            #fff,
+            #d4d0c8
+        );
+
+    border: 1px solid #777;
+}
+
+/* =========================================================
+   THINGY ANIMATIONS
+   ========================================================= */
+
+@keyframes thingy-pop {
+    0% {
+        transform: scale(.96);
+    }
+
+    60% {
+        transform: scale(1.03);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.theme-button:hover,
+.course-card-button:hover {
+    animation: thingy-pop .12s ease-out;
+}
+
+@keyframes like {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   THINGAMACANVAS XP — FIX CANVASREFINED RADIO SWITCHES
+   ========================================================= */
+
+/*
+   CanvasRefined uses two radio inputs for some ON/OFF controls.
+   Hide the actual radio circles and turn the existing .slider
+   into the visible XP switch.
+*/
+
+.option input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+}
+
+/* The actual switch */
+.option .slider {
+    position: relative !important;
+
+    display: block !important;
+    flex: 0 0 40px !important;
+
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 22px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: linear-gradient(
+        #8c8c8c,
+        #c5c5c5
+    ) !important;
+
+    border: 1px solid #555 !important;
+    border-radius: 11px !important;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,.4),
+        inset -1px -1px 0 rgba(255,255,255,.5) !important;
+
+    cursor: pointer !important;
+}
+
+/* Don't let sliderbg create another visual layer */
+.option .sliderbg {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    background: transparent !important;
+    border-radius: 10px !important;
+}
+
+/* The knob */
+.option .sliderknob {
+    position: absolute !important;
+
+    top: 3px !important;
+    left: 3px !important;
+
+    width: 14px !important;
+    height: 14px !important;
+
+    margin: 0 !important;
+
+    z-index: 2 !important;
+
+    background: linear-gradient(
+        #ffffff,
+        #d5d5d5
+    ) !important;
+
+    border: 1px solid #777 !important;
+    border-radius: 50% !important;
+
+    box-shadow:
+        1px 1px 1px rgba(0,0,0,.35) !important;
+
+    transition:
+        transform .12s ease,
+        background .12s ease !important;
+}
+
+/* OFF */
+.option input[type="radio"]:nth-of-type(1).checked ~ .slider {
+    background: linear-gradient(
+        #8c8c8c,
+        #c5c5c5
+    ) !important;
+
+    border-color: #555 !important;
+}
+
+.option input[type="radio"]:nth-of-type(1).checked ~ .slider .sliderknob {
+    transform: translateX(0) !important;
+}
+
+/* ON */
+.option input[type="radio"]:nth-of-type(2).checked ~ .slider {
+    background: linear-gradient(
+        #70dc82,
+        #249b43
+    ) !important;
+
+    border-color: #176d2c !important;
+}
+
+.option input[type="radio"]:nth-of-type(2).checked ~ .slider .sliderknob {
+    transform: translateX(18px) !important;
+
+    background: linear-gradient(
+        #ffffff,
+        #dfffe4
+    ) !important;
+}
+
+/* Hover */
+.option .slider:hover {
+    filter: brightness(1.08);
+}
+
+
+/* =========================================================
+   WELCOME TEXT FIX
+   ========================================================= */
+
+/*
+   Prevent "thingamacanvas!" from becoming transparent/invisible.
+   Keep the colorful branding but give it a reliable fallback.
+*/
+
+.welcome .canvasrefined,
+.welcome .thingamacanvas-title {
+    color: #ff47ad !important;
+
+    background: linear-gradient(
+        90deg,
+        #ff002e,
+        #ff5200,
+        #ff47ad
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* Fallback for browsers/rendering situations where clipped
+   gradient text doesn't render correctly. */
+@supports not (-webkit-background-clip: text) {
+    .welcome .canvasrefined,
+    .welcome .thingamacanvas-title {
+        background: none !important;
+        color: #ff47ad !important;
+        -webkit-text-fill-color: #ff47ad !important;
+    }
+}

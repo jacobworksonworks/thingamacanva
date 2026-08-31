@@ -1,0 +1,308 @@
+{
+"Canvas_Refined": {
+"message": "thingamacanvas"
+},
+"search_features": {
+"message": "Search the thingamajig..."
+},
+"updates": {
+"message": "What's new-ish"
+},
+"dark_mode": {
+"message": "dark mode"
+},
+"automatic_dark_mode": {
+"message": "scheduled darkness"
+},
+"auto_start_time": {
+"message": "darkness begins"
+},
+"auto_end_time": {
+"message": "darkness ends"
+},
+"edit_dark_mode": {
+"message": "mess with dark mode"
+},
+"enter_url": {
+"message": "Your Canvas url:"
+},
+"card_grades": {
+"message": "Card Grades"
+},
+"gradient_cards": {
+"message": "make the cards gradient-y"
+},
+"condensed_cards": {
+"message": "squish the cards"
+},
+"disable_color": {
+"message": "turn off the card color sauce"
+},
+"card_assignments": {
+"message": "Card Assignments"
+},
+"card_customization": {
+"message": "card thingamajig"
+},
+"styles": {
+"message": "styles & other nonsense"
+},
+"useddmm": {
+"message": "use dd/mm because why not"
+},
+"better_todo": {
+"message": "Better todo list™"
+},
+"better_sidebar": {
+"message": "make sidebar less chunky"
+},
+"quiz_safe_mode": {
+"message": "quiz safety bubble"
+},
+"quiz_safe_mode_desc": {
+"message": "Turns off most thingamacanvas features on quiz pages so you get the default Canvas quiz experience"
+},
+"opacity_options": {
+"message": "opacity & blur wizardry"
+},
+"opacity_only_background": {
+"message": "Only available with a custom background"
+},
+"card_transparency": {
+"message": "card transparency"
+},
+"background_opacity": {
+"message": "background see-through-ness"
+},
+"bg_blur": {
+"message": "background blur-o-matic"
+},
+"sidebar_opacity": {
+"message": "sidebar see-through-ness"
+},
+"sidebar_blur": {
+"message": "sidebar blur-o-matic"
+},
+"card_opacity": {
+"message": "card see-through-ness"
+},
+"card_blur": {
+"message": "card blur-o-matic"
+},
+"sidebar_opacity_auto": {
+"message": "Applies to the Better Sidebar when it's on, otherwise the normal sidebar."
+},
+"reset_default": {
+"message": "put it back how it was"
+},
+"max_items": {
+"message": "Max Items: "
+},
+"hover_preview": {
+"message": "peek at stuff on hover"
+},
+"hide_completed": {
+"message": "hide the finished stuff"
+},
+"24hrformat": {
+"message": "use the 24-hour clock thing"
+},
+"dashboard_notes": {
+"message": "dashboard scribbles"
+},
+"gpa_calculator": {
+"message": "GPA stuff machine"
+},
+"gpa_settings": {
+"message": "GPA wizardry"
+},
+"grade_hover": {
+"message": "only show it when poked"
+},
+"due": {
+"message": "Due"
+},
+"card_colors": {
+"message": "card paint bucket"
+},
+"back": {
+"message": "go back before something breaks"
+},
+"more_options": {
+"message": "more thingamabobs"
+},
+"manual_customization": {
+"message": "customize it yourself"
+},
+"background_colors": {
+"message": "background paint"
+},
+"text_colors": {
+"message": "text paint"
+},
+"full_width": {
+"message": "make it actually use the width"
+},
+"report_issue": {
+"message": "something exploded :("
+},
+"themes": {
+"message": "thingies"
+},
+"move_top": {
+"message": "YEEEEET it to the top XXDDD"
+},
+"show_past_due": {
+"message": "show the ancient overdue stuff"
+},
+"todo_separate_scrollbar": {
+"message": "give todo its own scrollbar"
+},
+"todo_full_height": {
+"message": "make todo go BIG"
+},
+"todo_alternate_colors": {
+"message": "alternate the card colors"
+},
+"relative_due_dates": {
+"message": "say 'in 3 days' instead of doing math"
+},
+"equal_height_cards": {
+"message": "make all cards equally chunky"
+},
+"enter_multiple": {
+"message": "(Enter Multiple With A Comma)"
+},
+"todo_remind": {
+"message": "todo nagging machine"
+},
+"remlogo": {
+"message": "remove the sidebar logo thing"
+},
+"hide_feedback": {
+"message": "delete Recent Feedback from existence"
+},
+"tab_icons": {
+"message": "make tab icons colorful"
+},
+"todo_hide_feedback": {
+"message": "banish Recent Feedback"
+},
+"gpa_calc_cumulative": {
+"message": "show cumulative GPA"
+},
+"gpa_calc_weighted": {
+"message": "show weighted GPA"
+},
+"device_dark": {
+"message": "listen to the device's darkness settings"
+},
+"presets": {
+"message": "pre-made thingies"
+},
+"dark_lighter": {
+"message": "kinda dark"
+},
+"dark_light": {
+"message": "light-ish"
+},
+"dark_default": {
+"message": "the normal one"
+},
+"dark_dark": {
+"message": "dark"
+},
+"dark_darker": {
+"message": "DARKER"
+},
+"dark_mint": {
+"message": "minty thing"
+},
+"dark_blue": {
+"message": "blue thing"
+},
+"dark_burn": {
+"message": "eyeball destruction"
+},
+"dark_unicorn": {
+"message": "unicorn thign"
+},
+"dark_lightmode": {
+"message": "daytime mode"
+},
+"dark_catppuccin": {
+"message": "Catppuccin\n By Angel"
+},
+"dark_sage": {
+"message": "Sabia\n By LivDoesDevStuf"
+},
+"dark_pink": {
+"message": "Pink\n By Sayde"
+},
+"dark_coral": {
+"message": "Coral\n By Superchido"
+},
+"dp_sidebar_text": {
+"message": "sidebar words"
+},
+"dp_sidebar": {
+"message": "sidebar thing"
+},
+"radio_sidebar_solid": {
+"message": "solid"
+},
+"radio_sidebar_gradient": {
+"message": "gradient"
+},
+"radio_sidebar_image": {
+"message": "picture"
+},
+"dp_background_0": {
+"message": "main background"
+},
+"dp_background_1": {
+"message": "other background"
+},
+"dp_background_2": {
+"message": "yet another background"
+},
+"dp_borders": {
+"message": "border stuff"
+},
+"dp_links": {
+"message": "linky things"
+},
+"dp_text_0": {
+"message": "main words"
+},
+"dp_text_1": {
+"message": "other words"
+},
+"dp_text_2": {
+"message": "alt words"
+},
+"dark_mode_fixer": {
+"message": "dark mode duct tape (Beta)"
+},
+"dark_mode_fixer_text": {
+"message": "This Will Try To Fix Any Dark Mode Gaps On The Current Page."
+},
+"fix_dm_btn": {
+"message": "Go"
+},
+"fix_dm_text": {
+"message": "The Fixer Is Automatically Running On These Pages:"
+},
+"hide_links": {
+"message": "hide the linky things"
+},
+"show_links": {
+"message": "show the linky things"
+},
+"center_cards": {
+"message": "put cards in the middle"
+},
+"hide_new_canvas": {
+"message": "hide the shiny new dashboard"
+}
+}

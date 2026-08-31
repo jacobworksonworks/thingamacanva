@@ -1,0 +1,815 @@
+```css
+/* =========================================================
+   THINGAMACANVAS XP
+   options.css
+   "yes, this is a serious settings application"
+   ========================================================= */
+
+:root {
+	--xp-blue: #245edb;
+	--xp-blue-dark: #083b8f;
+	--xp-blue-light: #4d9aff;
+	--xp-highlight: #7eb6ff;
+	--xp-grey: #ece9d8;
+	--xp-grey-dark: #d4d0c8;
+	--xp-shadow: #808080;
+	--xp-white: #fff;
+	--xp-black: #111;
+	--thingy-pink: #ff47ad;
+	--thingy-orange: #ff5200;
+	--thingy-red: #ff002e;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	font-family: Tahoma, "Trebuchet MS", sans-serif;
+	background:
+		linear-gradient(
+			180deg,
+			#3b7fc4 0px,
+			#3b7fc4 32px,
+			#5b8fc8 32px,
+			#b8cde3 100%
+		);
+	color: var(--xp-black);
+}
+
+/* =========================================================
+   GENERAL XP WINDOW
+   ========================================================= */
+
+body {
+	font-size: 13px;
+}
+
+button,
+input,
+select,
+textarea {
+	font-family: Tahoma, "Trebuchet MS", sans-serif;
+}
+
+button {
+	cursor: pointer;
+}
+
+h1,
+h2,
+p {
+	margin: 0;
+	padding: 0;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.main {
+	display: flex;
+	width: min(1180px, calc(100% - 40px));
+	min-height: 680px;
+	margin: 55px auto 40px;
+	align-items: stretch;
+	justify-content: center;
+	gap: 0;
+
+	background: var(--xp-grey);
+	border: 1px solid #003c74;
+	border-radius: 7px;
+
+	box-shadow:
+		0 10px 30px rgba(0, 0, 0, 0.35),
+		inset 1px 1px 0 #fff,
+		inset -1px -1px 0 #555;
+
+	position: relative;
+}
+
+/* Fake XP window title bar */
+
+.main::before {
+	content: "thingamacanvas — Control Panel";
+	position: absolute;
+	left: -1px;
+	right: -1px;
+	top: -29px;
+
+	height: 28px;
+	padding: 0 10px;
+
+	display: flex;
+	align-items: center;
+
+	color: white;
+	font-weight: bold;
+	font-size: 13px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#62a9f5 0%,
+			#2867d4 45%,
+			#1747a5 100%
+		);
+
+	border: 1px solid #083b8f;
+	border-radius: 7px 7px 0 0;
+
+	box-shadow:
+		inset 1px 1px 0 rgba(255,255,255,.55),
+		inset -1px -1px 0 rgba(0,0,0,.2);
+
+	text-shadow: 1px 1px #17418e;
+}
+
+/* =========================================================
+   LEFT / WELCOME AREA
+   ========================================================= */
+
+.main-left {
+	width: 48%;
+	min-width: 420px;
+	padding: 28px;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 14px;
+
+	background:
+		linear-gradient(
+			90deg,
+			#f7f5eb 0%,
+			#ece9d8 100%
+		);
+
+	border-right: 1px solid #999;
+}
+
+/* Welcome section becomes the hero */
+
+.welcome {
+	width: 100%;
+	padding: 18px;
+
+	background: white;
+
+	border: 1px solid #9b9b9b;
+	border-radius: 3px;
+
+	box-shadow:
+		inset 1px 1px 0 #fff,
+		inset -1px -1px 0 #aaa;
+
+	position: relative;
+}
+
+.welcome::before {
+	content: "★ THINGY WIZARD ★";
+	display: block;
+
+	margin: -18px -18px 15px;
+	padding: 4px 8px;
+
+	color: white;
+	font-size: 12px;
+	font-weight: bold;
+
+	background: linear-gradient(
+		#3b8eea,
+		#245edb
+	);
+
+	border-bottom: 1px solid #174a9c;
+
+	text-shadow: 1px 1px #17418e;
+}
+
+.welcome::after {
+	content: "hehe";
+	position: absolute;
+	right: 12px;
+	top: 4px;
+
+	color: rgba(255,255,255,.7);
+	font-size: 10px;
+	font-style: italic;
+}
+
+.welcome img {
+	height: 66px;
+	width: 66px;
+
+	float: left;
+	margin: 2px 16px 8px 0;
+
+	image-rendering: auto;
+}
+
+h1 {
+	font-size: 30px;
+	line-height: 34px;
+	font-weight: bold;
+	color: #003399;
+
+	text-shadow: 1px 1px white;
+}
+
+h1::after {
+	content: " ✨";
+	color: var(--thingy-pink);
+	font-size: 20px;
+}
+
+h2 {
+	font-size: 17px;
+	line-height: 21px;
+	color: #003399;
+	font-weight: bold;
+}
+
+/* Gradient branding */
+
+.canvasrefined {
+	display: inline-block;
+
+	background: linear-gradient(
+		90deg,
+		var(--thingy-red),
+		var(--thingy-orange),
+		var(--thingy-pink)
+	);
+
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+
+	font-weight: bold;
+}
+
+
+.thingamacanvas-title {
+    color: #ff47ad !important;
+    background: none !important;
+    -webkit-text-fill-color: #ff47ad !important;
+}
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+p {
+	color: #333;
+	line-height: 1.4;
+}
+
+.contact-info {
+	font-size: 11px;
+	max-width: 100%;
+
+	padding: 8px 10px;
+	margin-top: 5px;
+
+	background: #fffef5;
+	border: 1px solid #c8c2a9;
+	border-radius: 2px;
+}
+
+.contact-info::before {
+	content: "💬 ";
+}
+
+/* =========================================================
+   XP WIZARD STEPS
+   ========================================================= */
+
+.steps {
+	width: 100%;
+	margin: 0;
+
+	padding: 15px;
+
+	background: white;
+
+	border: 1px solid #9b9b9b;
+	border-radius: 3px;
+
+	box-shadow:
+		inset 1px 1px 0 white,
+		inset -1px -1px 0 #aaa;
+
+	position: relative;
+}
+
+.steps::before {
+	content: "How to operate the thingamajig";
+	display: block;
+
+	margin-bottom: 10px;
+
+	color: #003399;
+	font-size: 15px;
+	font-weight: bold;
+}
+
+.steps::after {
+	content: "please do not feed the settings panel after midnight";
+	display: block;
+
+	margin-top: 10px;
+
+	color: #777;
+	font-size: 10px;
+	font-style: italic;
+	text-align: right;
+}
+
+.steps-item {
+	display: flex;
+	align-items: center;
+
+	margin-top: 7px;
+	padding: 7px 8px;
+
+	font-size: 13px;
+	font-weight: bold;
+
+	color: #222;
+
+	background: #f5f5f5;
+
+	border: 1px solid #d0d0d0;
+	border-radius: 2px;
+}
+
+.steps-item::before {
+	content: "✓";
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 18px;
+	height: 18px;
+
+	margin-right: 8px;
+
+	color: white;
+	font-size: 11px;
+
+	background: #316ac5;
+	border: 1px solid #174a9c;
+	border-radius: 2px;
+
+	box-shadow: inset 1px 1px 0 rgba(255,255,255,.4);
+}
+
+/* =========================================================
+   RIGHT SETTINGS FRAME
+   ========================================================= */
+
+.container {
+	flex: 1;
+	min-width: 0;
+	margin: 12px;
+
+	background: var(--xp-grey);
+
+	border: 1px solid #7f9db9;
+	border-radius: 3px;
+
+	box-shadow:
+		inset 1px 1px 0 white,
+		inset -1px -1px 0 #808080;
+
+	overflow: hidden;
+}
+
+/* If container contains the iframe */
+
+.menu-frame {
+	display: block;
+
+	width: 100%;
+	height: 100%;
+	min-height: 650px;
+
+	border: none;
+
+	background: var(--xp-grey);
+}
+
+/* =========================================================
+   BUTTONS — CHUNKY XP
+   ========================================================= */
+
+button,
+#updateCSS {
+	color: #000;
+
+	background:
+		linear-gradient(
+			180deg,
+			#fff 0%,
+			#f7f5ef 45%,
+			#d8d4c8 100%
+		);
+
+	border: 1px solid #777;
+	border-radius: 3px;
+
+	padding: 6px 14px;
+
+	box-shadow:
+		inset 1px 1px 0 #fff,
+		inset -1px -1px 0 #aaa;
+
+	font-size: 12px;
+	font-weight: normal;
+}
+
+button:hover,
+#updateCSS:hover {
+	background:
+		linear-gradient(
+			180deg,
+			#fff 0%,
+			#eaf3ff 50%,
+			#c8dcf5 100%
+		);
+
+	border-color: #316ac5;
+}
+
+button:active,
+#updateCSS:active {
+	padding-top: 7px;
+	padding-bottom: 5px;
+
+	box-shadow:
+		inset 1px 1px 2px #777;
+}
+
+#updateCSS {
+	color: white;
+	font-weight: bold;
+
+	background:
+		linear-gradient(
+			180deg,
+			#64adff,
+			#245edb
+		);
+
+	border-color: #174a9c;
+
+	text-shadow: 1px 1px #17418e;
+}
+
+#updateCSS:hover {
+	background:
+		linear-gradient(
+			180deg,
+			#82bdff,
+			#316ac5
+		);
+}
+
+/* =========================================================
+   XP-STYLE SWITCHES
+   ========================================================= */
+
+/* Preserve the original hidden radio/checkbox logic */
+
+.option input {
+	display: none;
+}
+
+.option {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+
+	min-height: 28px;
+
+	cursor: pointer;
+}
+
+.option span {
+	margin-left: 0;
+}
+
+/* Fake XP toggle */
+
+.slider {
+	height: 20px;
+	min-width: 42px;
+
+	position: relative;
+
+	padding: 2px;
+
+	cursor: pointer;
+
+	background: #d4d0c8;
+
+	border: 1px solid #777;
+	border-radius: 2px;
+
+	box-shadow:
+		inset 1px 1px 2px #999,
+		inset -1px -1px 0 #fff;
+}
+
+.sliderbg {
+	width: 100%;
+	height: 100%;
+
+	background: #eee;
+
+	border-radius: 1px;
+}
+
+.sliderknob {
+	position: absolute;
+
+	top: 2px;
+	left: 2px;
+
+	height: 14px;
+	width: 18px;
+
+	margin: 0;
+
+	background:
+		linear-gradient(
+			180deg,
+			#fff,
+			#d0ccc0
+		);
+
+	border: 1px solid #777;
+	border-radius: 2px;
+
+	box-shadow:
+		inset 1px 1px 0 #fff;
+
+	transition: left .1s linear;
+}
+
+/* ON */
+
+.options input:nth-of-type(2).checked ~ .slider .sliderknob {
+	transform: none;
+	left: 20px;
+
+	background:
+		linear-gradient(
+			180deg,
+			#75c775,
+			#3e963e
+		);
+
+	border-color: #267126;
+}
+
+/* OFF */
+
+.options input:nth-of-type(1).checked ~ .slider .sliderknob {
+	transform: none;
+	left: 2px;
+}
+
+.switch_disabled {
+	opacity: .45;
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+input,
+select,
+textarea {
+	background: white;
+	color: #111;
+
+	border: 1px solid #7f9db9;
+	border-radius: 2px;
+
+	box-shadow:
+		inset 1px 1px 2px rgba(0,0,0,.15);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid #316ac5;
+	outline-offset: 0;
+}
+
+/* =========================================================
+   UPDATE / REFRESH NOTE
+   ========================================================= */
+
+#refresh-note {
+	position: relative;
+
+	display: block;
+
+	margin-top: 10px;
+	padding: 7px 9px;
+
+	font-size: 11px;
+
+	color: #444;
+
+	background: #fffef0;
+
+	border: 1px solid #c8c2a9;
+	border-radius: 2px;
+}
+
+#refresh-note::before {
+	content: "💡 TIP: ";
+	font-weight: bold;
+	color: #003399;
+}
+
+/* =========================================================
+   XP WINDOW ICONS
+   ========================================================= */
+
+.icon {
+	height: 22px;
+	width: 22px;
+	margin-right: 8px;
+}
+
+.pin-icon {
+	fill: #727272;
+}
+
+.puzzle-icon {
+	fill: #fff;
+}
+
+/* =========================================================
+   FINGER — NOW HE HAS A JOB
+   ========================================================= */
+
+#finger2 {
+	position: absolute;
+
+	bottom: 8px;
+	right: 8px;
+
+	font-size: 18px;
+
+	animation: bounce2 .7s infinite linear;
+
+	z-index: 10;
+}
+
+#finger2::after {
+	content: "";
+	position: absolute;
+
+	right: 25px;
+	bottom: 2px;
+
+	width: 150px;
+
+	color: #555;
+	font-size: 10px;
+	font-weight: normal;
+	font-style: italic;
+
+	white-space: nowrap;
+}
+
+/* =========================================================
+   XP-STYLE SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+	width: 17px;
+	height: 17px;
+}
+
+::-webkit-scrollbar-track {
+	background: #d4d0c8;
+
+	border-left: 1px solid #aaa;
+}
+
+::-webkit-scrollbar-thumb {
+	background:
+		linear-gradient(
+			90deg,
+			#fff 0%,
+			#eee 45%,
+			#c8c4b8 100%
+		);
+
+	border: 1px solid #777;
+
+	box-shadow:
+		inset 1px 1px 0 #fff,
+		inset -1px -1px 0 #999;
+}
+
+::-webkit-scrollbar-button {
+	height: 17px;
+	width: 17px;
+
+	background:
+		linear-gradient(
+			135deg,
+			#fff,
+			#d4d0c8
+		);
+
+	border: 1px solid #777;
+}
+
+/* =========================================================
+   LITTLE THINGY DETAILS
+   ========================================================= */
+
+.steps-item:nth-child(2)::after {
+	content: " ← easy peasy";
+	margin-left: auto;
+
+	color: #999;
+	font-size: 10px;
+	font-weight: normal;
+}
+
+.steps-item:nth-child(3)::after {
+	content: " ← probably";
+	margin-left: auto;
+
+	color: #999;
+	font-size: 10px;
+	font-weight: normal;
+}
+
+.steps-item:nth-child(4)::after {
+	content: " ← IMPORTANT!!";
+	margin-left: auto;
+
+	color: #d33;
+	font-size: 10px;
+	font-weight: bold;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes bounce2 {
+	0% {
+		right: 8px;
+	}
+
+	50% {
+		right: 14px;
+	}
+
+	100% {
+		right: 8px;
+	}
+}
+
+/* =========================================================
+   SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 850px) {
+	.main {
+		width: calc(100% - 20px);
+		margin-top: 45px;
+		flex-direction: column;
+	}
+
+	.main-left {
+		width: 100%;
+		min-width: 0;
+		border-right: none;
+		border-bottom: 1px solid #999;
+	}
+
+	.container {
+		min-height: 650px;
+	}
+
+	.menu-frame {
+		min-height: 650px;
+	}
+}
+```
