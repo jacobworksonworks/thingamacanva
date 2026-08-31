@@ -1,5 +1,4 @@
-/*
-CanvasRefined - lightweight Markdown renderer for dashboard notes.
+/* heeey what are you doing looking at the source yeah thats fine
 
 Renders a small, notes-friendly subset of Markdown to HTML:
   headings, bold, italic, strikethrough, inline code, fenced code blocks,
