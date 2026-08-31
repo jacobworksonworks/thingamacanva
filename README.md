@@ -2,10 +2,9 @@
 
 # thingamacanvas
 
-so basically bettercampus is LAME because they're no longer open source. so, here's them when they were!
+hello folks! long story short, bettercampus got kinda.. lame... because they're no longer open source. so, here's them when they were!
 
-they tried to change license but forgot to rebase so this is based on the MIT licensed version and fully legal 🙃
-haugh
+they tried to change license but forgot to rebase so this is based on the MIT licensed version and fully legal, yup!
 
 There is a dev branch for active alpha if you really want
 
