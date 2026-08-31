@@ -1,6 +1,25 @@
 const domain = window.location.origin;
 const current_page = window.location.pathname;
 
+function removeUpgradeBanner() {
+    const banner = document.querySelector("#tfc-wall-maria #bc-upgrade-banner");
+
+    if (banner) {
+        banner.remove();
+    }
+}
+
+removeUpgradeBanner();
+
+const upgradeBannerObserver = new MutationObserver(() => {
+    removeUpgradeBanner();
+});
+
+upgradeBannerObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+});
+
 function getCurrentCourseId() {
     const match = current_page.match(/^\/courses\/(\d+)(?:\/|$)/);
     return match ? parseInt(match[1]) : null;
