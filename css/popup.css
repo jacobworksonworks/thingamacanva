@@ -1,7 +1,7 @@
 /* =========================================================
    THINGAMACANVAS XP — "THE THINGY CONTROL PANEL"
    Popup UI
-   Keeps CanvasRefined selectors/IDs intact.
+   heeey what are you doing looking at the source yeah thats fine
    ========================================================= */
 
 :root {
@@ -382,7 +382,7 @@ h2 {
 }
 
 /* =========================================================
-   ✨ THINGY XP SWITCHES
+    THINGY XP SWITCHES
    ========================================================= */
 
 /*
@@ -920,6 +920,10 @@ a.option-container:hover {
     gap: 5px;
 
     margin-top: 7px;
+}
+
+.social-buttons.hidden {
+    display: none !important;
 }
 
 .discord-button,
@@ -2319,4 +2323,162 @@ textarea:focus-visible {
         color: #ff47ad !important;
         -webkit-text-fill-color: #ff47ad !important;
     }
+}
+
+#feature-search-results,
+#feature-search-results * {
+    color: #111 !important;
+}
+
+
+/* =========================================================
+   THEME SORT DROPDOWN — XP STYLE
+   ========================================================= */
+
+#theme-sorts-container {
+    position: relative;
+}
+
+#theme-sorts {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    min-height: 25px;
+    padding: 4px 7px;
+
+    color: #111;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #f7f6f1 45%,
+            #dedbd1 100%
+        );
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa,
+        1px 1px 0 rgba(0,0,0,.12);
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+#theme-sorts:hover {
+    background:
+        linear-gradient(
+            #ffffff,
+            #e8f3ff
+        );
+
+    border-color: #316ac5;
+}
+
+#theme-sort-selector {
+    position: absolute;
+
+    top: calc(100% + 2px);
+    left: 0;
+
+    min-width: 120px;
+
+    padding: 3px;
+
+    background: var(--xp-grey);
+
+    border: 1px solid #777;
+    border-radius: 2px;
+
+    box-shadow:
+        2px 2px 4px rgba(0,0,0,.3);
+
+    z-index: 1000;
+}
+
+.theme-sort-btn {
+    display: block;
+
+    padding: 5px 8px;
+
+    color: #111;
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.theme-sort-btn:hover {
+    color: white;
+
+    background:
+        linear-gradient(
+            #3d8ee8,
+            #245edb
+        );
+}
+
+/* =========================================================
+   THEME SORT DROPDOWN — HIDE UNTIL OPENED
+   ========================================================= */
+
+#theme-sort-selector {
+    display: none !important;
+}
+
+#theme-sort-selector.open {
+    display: block !important;
+}
+
+#social-toggle {
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    color: #111;
+
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #f7f6f1 45%,
+            #dedbd1 100%
+        );
+
+    border: 1px solid #777;
+    border-radius: 3px;
+
+    box-shadow:
+        inset 1px 1px 0 #fff,
+        inset -1px -1px 0 #aaa,
+        1px 1px 0 rgba(0,0,0,.15);
+
+    cursor: pointer;
+}
+
+#social-toggle:hover {
+    color: #003399;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #e8f3ff
+        );
+
+    border-color: #316ac5;
+}
+
+#social-toggle:active {
+    transform: translate(1px, 1px);
+
+    box-shadow:
+        inset 1px 1px 2px #777;
 }
